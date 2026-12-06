@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOODNESS CARE CONV. CLINIC</title>
+<style>
+:root{--green:#08784f;--dark:#123d30;--mint:#eaf7f0;--bg:#f5f8f6;--ink:#18332a;--muted:#64756e;--line:#dce8e1;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#075b3e,#119568);color:white;padding:22px 18px}
+.header-inner{max-width:1100px;margin:auto}.brand{font-size:clamp(20px,4vw,30px);font-weight:800;letter-spacing:.3px}.tag{font-size:12px;letter-spacing:1.5px;margin-top:6px;opacity:.9}
+.contact{font-size:13px;line-height:1.7;margin-top:12px;opacity:.96}
+nav{background:white;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+button,.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer;font-size:14px}
+button.secondary{background:#e8f2ed;color:var(--dark)}button.danger{background:#b42318}button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1100px;margin:22px auto;padding:0 14px 40px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px #163c2a0a}
+h2{margin:0 0 14px;color:var(--dark);font-size:21px}h3{margin:0 0 10px;color:var(--dark)}
+p{line-height:1.6}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd9d1;border-radius:8px;background:white;font:inherit;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.notice{padding:12px;border-radius:9px;background:var(--mint);color:var(--dark);font-size:13px;line-height:1.5;margin:12px 0}
+.error{background:#fff0ef;color:#8f1d16}.hidden{display:none!important}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:var(--mint);padding:15px;border-radius:11px}.stat b{display:block;font-size:25px;color:var(--green);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f0f7f3;color:var(--dark)}
+.table-wrap{overflow-x:auto}.small{font-size:12px}.receipt{max-width:650px;margin:auto;border:1px dashed #9ab5a5;padding:22px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(max-width:650px){.grid,.cards{grid-template-columns:1fr}.panel{padding:15px}nav button{flex:1 1 40%}th,td{min-width:110px}}
+@media print{header,nav,.no-print,footer{display:none!important}body{background:white}.panel{border:0;box-shadow:none}.receipt{border:0}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+  <div class="brand">GOODNESS CARE CONV. CLINIC</div>
+  <div class="tag">QUALITY HEALTHCARE • MATERNITY • PATIENT CARE</div>
+  <div class="contact">3, Isele Street, Behind Oriwu Central Mosque, Ikorodu, Lagos State.<br>
+  Tel: 0815515226, 08154328270<br>Email: alabismail65@gmail.com</div>
+</div></header>
+
+<nav class="no-print">
+  <button class="secondary" onclick="showPage('home')">Home</button>
+  <button class="secondary" onclick="showPage('register')">Patient Registration</button>
+  <button class="secondary" onclick="showPage('staff')">Staff Login</button>
+  <button class="secondary hidden" id="dashboardNav" onclick="showPage('dashboard')">Staff Dashboard</button>
+  <button class="secondary hidden" id="logoutNav" onclick="logout()">Log out</button>
+</nav>
+
+<main>
+<section id="home" class="page panel">
+  <h2>Welcome to GOODNESS CARE CONV. CLINIC</h2>
+  <p>We are committed to providing caring and respectful healthcare services. Patients can use this website to submit a registration request. Clinic staff can sign in to review submitted registrations and manage payment records.</p>
+  <div class="notice"><b>Patient privacy:</b> Please submit only information requested by the clinic. Do not use this website for emergencies. Visit the clinic or contact emergency services if urgent medical help is needed.</div>
+  <div class="actions"><button onclick="showPage('register')">Register as a Patient</button><button class="secondary" onclick="showPage('staff')">Staff Login</button></div>
+</section>
+
+<section id="register" class="page panel hidden">
+  <h2>Patient Registration</h2>
+  <p class="muted">Complete the form carefully. Your submission will be sent to the clinic. A staff member will follow up if needed.</p>
+  <form id="patientForm">
+    <div class="grid">
+      <div class="field"><label for="full_name">Full name *</label><input id="full_name" required maxlength="120"></div>
+      <div class="field"><label for="dob">Date of birth *</label><input id="dob" type="date" required></div>
+      <div class="field"><label for="sex">Sex *</label><select id="sex" required><option value="">Select</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></div>
+      <div class="field"><label for="phone">Phone number *</label><input id="phone" required maxlength="25" inputmode="tel"></div>
+      <div class="field"><label for="email">Email (optional)</label><input id="email" type="email" maxlength="160"></div>
+      <div class="field"><label for="address">Home address *</label><input id="address" required maxlength="250"></div>
+      <div class="field"><label for="next_of_kin">Next of kin name</label><input id="next_of_kin" maxlength="120"></div>
+      <div class="field"><label for="next_of_kin_phone">Next of kin phone</label><input id="next_of_kin_phone" maxlength="25" inputmode="tel"></div>
+      <div class="field"><label for="visit_type">Visit type *</label><select id="visit_type" required><option value="">Select</option><option>General consultation</option><option>Antenatal care</option><option>Postnatal care</option><option>Maternity</option><option>Family planning</option><option>Immunisation</option><option>Other</option></select></div>
+      <div class="field"><label for="complaint">Complaint / reason for visit *</label><select id="complaint" required><option value="">Select a complaint</option>
+        <option>Malaria symptoms</option><option>Typhoid symptoms</option><option>Fever</option><option>Headache</option><option>Body pain</option><option>Cough / cold</option><option>Stomach pain</option><option>Diarrhoea</option><option>Vomiting</option><option>High blood pressure concern</option><option>Pregnancy / antenatal check</option><option>Pregnancy-related concern</option><option>Postnatal check</option><option>Other</option></select></div>
+      <div class="field full"><label for="complaint_details">Additional details (optional)</label><textarea id="complaint_details" maxlength="1000" placeholder="Briefly describe your reason for visiting. Do not enter highly sensitive details here."></textarea></div>
+    </div>
+    <div class="notice">Submitting this form is a request for registration, not a diagnosis or medical advice. The clinic will confirm any fees directly. Do not send card PINs, passwords or bank details.</div>
+    <div class="actions"><button type="submit" id="submitPatient">Submit Registration</button><button type="reset" class="secondary">Clear Form</button></div>
+  </form>
+  <div id="registerMessage" class="notice hidden" role="status"></div>
+</section>
+
+<section id="staff" class="page panel hidden">
+  <h2>Staff Login</h2>
+  <p class="muted">Only clinic staff accounts approved by the clinic administrator can access patient records.</p>
+  <form id="loginForm">
+    <div class="grid">
+      <div class="field"><label for="staffEmail">Staff email</label><input id="staffEmail" type="email" required autocomplete="username"></div>
+      <div class="field"><label for="staffPassword">Password</label><input id="staffPassword" type="password" required autocomplete="current-password"></div>
+    </div>
+    <div class="actions"><button type="submit">Sign in</button></div>
+  </form>
+  <div id="loginMessage" class="notice hidden" role="status"></div>
+</section>
+
+<section id="dashboard" class="page hidden">
+  <div class="panel">
+    <h2>Staff Dashboard</h2>
+    <div class="cards">
+      <div class="stat">Patient registrations<b id="patientCount">—</b></div>
+      <div class="stat">Card fee (per patient)<b>₦3,000</b></div>
+      <div class="stat">Staff access<b>Authorised</b></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Patient Records</h2>
+    <div class="field"><label for="searchPatients">Search by name, phone or patient ID</label><input id="searchPatients" placeholder="Type to search..."></div>
+    <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Patient ID</th><th>Name</th><th>Phone</th><th>Visit / Complaint</th><th>Date</th><th>Actions</th></tr></thead><tbody id="patientRows"><tr><td colspan="6">Sign in to load records.</td></tr></tbody></table></div>
+  </div>
+  <div class="panel">
+    <h2>Payment Entry</h2>
+    <p class="muted">Card payment is fixed at ₦3,000. Complaint / consultation payment is a separate amount entered by authorised staff. Confirm all charges with the clinic before collecting payment.</p>
+    <form id="paymentForm">
+      <div class="grid">
+        <div class="field full"><label for="paymentPatient">Patient</label><select id="paymentPatient" required><option value="">Select patient</option></select></div>
+        <div class="field"><label>Card payment amount</label><input value="₦3,000" disabled></div>
+        <div class="field"><label for="cardStatus">Card payment status</label><select id="cardStatus"><option>Unpaid</option><option>Paid</option></select></div>
+        <div class="field"><label for="complaintAmount">Complaint / consultation amount (₦)</label><input id="complaintAmount" type="number" min="0" step="1" value="0" required></div>
+        <div class="field"><label for="complaintStatus">Complaint payment status</label><select id="complaintStatus"><option>Unpaid</option><option>Paid</option></select></div>
+        <div class="field"><label for="paymentMethod">Payment method</label><select id="paymentMethod"><option>Cash</option><option>Bank transfer</option><option>POS</option><option>Other</option></select></div>
+        <div class="field"><label for="paymentNote">Payment note / reference</label><input id="paymentNote" maxlength="150"></div>
+      </div>
+      <div class="actions"><button type="submit">Save Payment Record</button></div>
+    </form>
+    <div id="paymentMessage" class="notice hidden" role="status"></div>
+  </div>
+  <div class="panel">
+    <h2>Payment Records</h2>
+    <div class="table-wrap"><table><thead><tr><th>Patient</th><th>Card fee</th><th>Card status</th><th>Complaint fee</th><th>Complaint status</th><th>Method</th><th>Date</th><th>Receipt</th></tr></thead><tbody id="paymentRows"><tr><td colspan="8">No payment records loaded.</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="patientDetail" class="page panel hidden">
+  <div class="no-print actions"><button class="secondary" onclick="showPage('dashboard')">Back to Dashboard</button><button onclick="window.print()">Print Patient Record</button></div>
+  <div id="patientDetailContent"></div>
+</section>
+</main>
+<footer>GOODNESS CARE CONV. CLINIC • 3, Isele Street, Ikorodu, Lagos State • 0815515226 / 08154328270</footer>
+
+<script type="module">
+/*
+  SETUP:
+  1. Replace SUPABASE_URL and SUPABASE_ANON_KEY below with your project's
+     Project URL and publishable/anon key from Supabase.
+  2. Run the matching Supabase SQL setup.
+  3. Create staff accounts in Supabase Authentication, then authorise them
+     in the clinic_staff table.
+  Never put a service_role or secret key in this website.
+*/
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://jwpgbcuujvsdhnmnfstd.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_wDTlVCH1U934_6XfTVxevg_voAKJr9a';
+const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && SUPABASE_ANON_KEY.length > 20 && !SUPABASE_ANON_KEY.includes('PASTE_');
+const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+let currentPatients = [];
+let currentPayments = [];
+let currentUser = null;
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const showMessage = (id, message, error=false) => { const el=$(id); el.textContent=message; el.classList.remove('hidden','error'); if(error) el.classList.add('error'); };
+window.showPage = function(page){
+  document.querySelectorAll('.page').forEach(el=>el.classList.add('hidden'));
+  $(page)?.classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+function setStaffUI(on){
+  $('dashboardNav').classList.toggle('hidden',!on);
+  $('logoutNav').classList.toggle('hidden',!on);
+}
+function patientId(){ return 'GCC-' + Date.now().toString().slice(-8) + Math.floor(Math.random()*90+10); }
+function configNotice(){ return 'The website is not connected yet. First create your Supabase project, run the matching SQL setup, then paste your Project URL and publishable key into index.html.'; }
+
+$('patientForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  if(!supabase){showMessage('registerMessage',configNotice(),true);return;}
+  const btn=$('submitPatient'); btn.disabled=true; btn.textContent='Submitting...';
+  const record={
+    patient_code:patientId(),
+    full_name:$('full_name').value.trim(),
+    date_of_birth:$('dob').value,
+    sex:$('sex').value,
+    phone:$('phone').value.trim(),
+    email:$('email').value.trim() || null,
+    address:$('address').value.trim(),
+    next_of_kin:$('next_of_kin').value.trim() || null,
+    next_of_kin_phone:$('next_of_kin_phone').value.trim() || null,
+    visit_type:$('visit_type').value,
+    complaint:$('complaint').value,
+    complaint_details:$('complaint_details').value.trim() || null
+  };
+  const {error}=await supabase.from('patients').insert(record);
+  btn.disabled=false;btn.textContent='Submit Registration';
+  if(error){showMessage('registerMessage','Registration could not be submitted: '+error.message,true);return;}
+  $('patientForm').reset();
+  showMessage('registerMessage','Your registration has been submitted successfully. Please contact or visit the clinic for follow-up. Your patient reference is '+record.patient_code+'.');
+});
+
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!supabase){showMessage('loginMessage',configNotice(),true);return;}
+  const {data,error}=await supabase.auth.signInWithPassword({email:$('staffEmail').value.trim(),password:$('staffPassword').value});
+  if (error) {
+  showMessage('loginMessage', 'LOGIN ERROR: ' + error.message, true);
+  return;
+}
+  currentUser=data.user;
+  const {data:staff,error:staffError}=await supabase.from('clinic_staff').select('user_id').eq('user_id',currentUser.id).maybeSingle();
+  if(staffError || !staff){await supabase.auth.signOut();currentUser=null;showMessage('loginMessage','This account has not been authorised as clinic staff.',true);return;}
+  showMessage('loginMessage','Login successful.');
+  setStaffUI(true); await loadDashboard(); showPage('dashboard');
+});
+window.logout=async function(){if(supabase) await supabase.auth.signOut();currentUser=null;currentPatients=[];currentPayments=[];setStaffUI(false);showPage('home');};
+async function loadDashboard(){
+  if(!currentUser)return;
+  const [{data:patients,error:pErr},{data:payments,error:payErr}]=await Promise.all([
+    supabase.from('patients').select('*').order('created_at',{ascending:false}).limit(500),
+    supabase.from('payments').select('*').order('created_at',{ascending:false}).limit(500)
+  ]);
+  if(pErr){$('patientRows').innerHTML='<tr><td colspan="6">Could not load patient records: '+esc(pErr.message)+'</td></tr>';return;}
+  currentPatients=patients||[];currentPayments=payments||[];
+  $('patientCount').textContent=currentPatients.length;
+  renderPatients();renderPayments();fillPatientSelect();
+}
+function renderPatients(){
+  const q=$('searchPatients').value.toLowerCase();
+  const rows=currentPatients.filter(p=>[p.patient_code,p.full_name,p.phone].join(' ').toLowerCase().includes(q));
+  $('patientRows').innerHTML=rows.length?rows.map(p=>`<tr><td>${esc(p.patient_code)}</td><td>${esc(p.full_name)}</td><td>${esc(p.phone)}</td><td>${esc(p.visit_type)} / ${esc(p.complaint)}</td><td>${new Date(p.created_at).toLocaleDateString()}</td><td><button class="secondary" data-view="${esc(p.id)}">View</button> <button class="danger" data-delete="${esc(p.id)}">Delete</button></td></tr>`).join(''):'<tr><td colspan="6">No matching registrations.</td></tr>';
+  $('patientRows').querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>viewPatient(b.dataset.view)));
+  $('patientRows').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deletePatient(b.dataset.delete)));
+}
+$('searchPatients').addEventListener('input',renderPatients);
+function fillPatientSelect(){
+  $('paymentPatient').innerHTML='<option value="">Select patient</option>'+currentPatients.map(p=>`<option value="${esc(p.id)}">${esc(p.patient_code)} — ${esc(p.full_name)}</option>`).join('');
+}
+async function viewPatient(id){
+  const p=currentPatients.find(x=>x.id===id);if(!p)return;
+  $('patientDetailContent').innerHTML=`<h2>GOODNESS CARE CONV. CLINIC</h2><p>3, Isele Street, Behind Oriwu Central Mosque, Ikorodu, Lagos State.<br>Tel: 0815515226, 08154328270<br>Email: alabismail65@gmail.com</p><hr><h3>Patient Record</h3><p><b>Patient ID:</b> ${esc(p.patient_code)}</p><p><b>Name:</b> ${esc(p.full_name)}</p><p><b>Date of birth:</b> ${esc(p.date_of_birth)}</p><p><b>Sex:</b> ${esc(p.sex)}</p><p><b>Phone:</b> ${esc(p.phone)}</p><p><b>Email:</b> ${esc(p.email)}</p><p><b>Address:</b> ${esc(p.address)}</p><p><b>Next of kin:</b> ${esc(p.next_of_kin)} (${esc(p.next_of_kin_phone)})</p><p><b>Visit type:</b> ${esc(p.visit_type)}</p><p><b>Complaint:</b> ${esc(p.complaint)}</p><p><b>Additional details:</b> ${esc(p.complaint_details)}</p><p><b>Registered:</b> ${new Date(p.created_at).toLocaleString()}</p>`;
+  showPage('patientDetail');
+}
+async function deletePatient(id){
+  if(!confirm('Delete this patient record? This cannot be undone.'))return;
+  const {error}=await supabase.from('patients').delete().eq('id',id);
+  if(error){alert('Could not delete record: '+error.message);return;}
+  await loadDashboard();
+}
+$('paymentForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!supabase||!currentUser)return;
+  const amount=Number($('complaintAmount').value);
+  if(!Number.isFinite(amount)||amount<0){showMessage('paymentMessage','Enter a valid complaint payment amount.',true);return;}
+  const data={
+    patient_id:$('paymentPatient').value,
+    card_amount:3000,
+    card_status:$('cardStatus').value,
+    complaint_amount:amount,
+    complaint_status:$('complaintStatus').value,
+    payment_method:$('paymentMethod').value,
+    payment_note:$('paymentNote').value.trim()||null,
+    recorded_by:currentUser.id
+  };
+  if(!data.patient_id){showMessage('paymentMessage','Please select a patient.',true);return;}
+  const {error}=await supabase.from('payments').insert(data);
+  if(error){showMessage('paymentMessage','Could not save payment: '+error.message,true);return;}
+  $('paymentForm').reset();$('complaintAmount').value='0';
+  showMessage('paymentMessage','Payment record saved.');
+  await loadDashboard();
+});
+function renderPayments(){
+  $('paymentRows').innerHTML=currentPayments.length?currentPayments.map(x=>{
+    const p=currentPatients.find(p=>p.id===x.patient_id);
+    return `<tr><td>${esc(p?.full_name||'Patient')}</td><td>₦${Number(x.card_amount).toLocaleString()}</td><td>${esc(x.card_status)}</td><td>₦${Number(x.complaint_amount).toLocaleString()}</td><td>${esc(x.complaint_status)}</td><td>${esc(x.payment_method)}</td><td>${new Date(x.created_at).toLocaleDateString()}</td><td><button class="secondary" data-receipt="${esc(x.id)}">Print</button></td></tr>`;
+  }).join(''):'<tr><td colspan="8">No payment records yet.</td></tr>';
+  $('paymentRows').querySelectorAll('[data-receipt]').forEach(b=>b.addEventListener('click',()=>printReceipt(b.dataset.receipt)));
+}
+function printReceipt(id){
+  const x=currentPayments.find(p=>p.id===id);if(!x)return;const p=currentPatients.find(p=>p.id===x.patient_id);
+  const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the receipt.');return;}
+  w.document.write(`<html><head><title>Clinic Receipt</title><style>body{font-family:Arial;padding:25px}h2{text-align:center}hr{margin:20px 0}</style></head><body><h2>GOODNESS CARE CONV. CLINIC</h2><p style="text-align:center">3, Isele Street, Behind Oriwu Central Mosque, Ikorodu, Lagos State.<br>0815515226, 08154328270<br>alabismail65@gmail.com</p><hr><h3>PAYMENT RECEIPT</h3><p>Patient: ${esc(p?.full_name||'')}</p><p>Patient ID: ${esc(p?.patient_code||'')}</p><p>Receipt date: ${new Date(x.created_at).toLocaleString()}</p><hr><p>Card fee: ₦${Number(x.card_amount).toLocaleString()} — ${esc(x.card_status)}</p><p>Complaint / consultation fee: ₦${Number(x.complaint_amount).toLocaleString()} — ${esc(x.complaint_status)}</p><p>Payment method: ${esc(x.payment_method)}</p><p>Reference / note: ${esc(x.payment_note)}</p><hr><p>Thank you. Please keep this receipt.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
+}
+if(supabase){
+  supabase.auth.getSession().then(async ({data})=>{
+    if(data.session){currentUser=data.session.user;const {data:staff}=await supabase.from('clinic_staff').select('user_id').eq('user_id',currentUser.id).maybeSingle();if(staff){setStaffUI(true);await loadDashboard();}}
+  });
+}
+</script>
+</body>
+</html>
